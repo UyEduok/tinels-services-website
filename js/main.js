@@ -18,6 +18,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   initMobileMenu();
   initQuoteModal();
+  initServicesSwipeIndicator();
   setupEmailForm({
     formId: "contactForm",
     statusId: "formStatus",
@@ -122,6 +123,7 @@ if (sections.length && navItems.length) {
     });
 }
 
+
 // ================================
 // QUOTE / PRODUCT FLIP CARDS
 // ================================
@@ -130,8 +132,9 @@ window.addEventListener("load", () => {
 
   quoteWrappers.forEach((quoteWrapper) => {
     const quoteTrack = quoteWrapper.querySelector(".quote-scroll-track");
-
     if (!quoteTrack) return;
+
+    const isMobile = () => window.innerWidth <= 900;
 
     const originalCards = Array.from(quoteTrack.children);
 
@@ -140,7 +143,7 @@ window.addEventListener("load", () => {
     });
 
     if (!quoteTrack.dataset.cloned) {
-      originalCards.forEach(card => {
+      originalCards.forEach((card) => {
         const clone = card.cloneNode(true);
         clone.classList.add("quote-clone");
         clone.dataset.quoteId = card.dataset.quoteId;
@@ -160,7 +163,7 @@ window.addEventListener("load", () => {
     }
 
     function animateQuoteScroll() {
-      if (!isPaused) {
+      if (!isMobile() && !isPaused) {
         const loopPoint = getLoopPoint();
 
         position += speed;
@@ -183,19 +186,31 @@ window.addEventListener("load", () => {
       isPaused = false;
     });
 
-    quoteTrack.addEventListener("click", function (e) {
-      const clickedCard = e.target.closest(".quote-flip-card");
-      if (!clickedCard) return;
+    quoteTrack.addEventListener("click", (e) => {
+      const closeBtn = e.target.closest(".quote-card-close");
+      const backLink = e.target.closest(".quote-card-back a");
 
-      const quoteId = clickedCard.dataset.quoteId;
+      if (closeBtn) {
+        e.preventDefault();
+        e.stopPropagation();
 
-      const matchingCards = quoteTrack.querySelectorAll(
-        `.quote-flip-card[data-quote-id="${quoteId}"]`
-      );
+        closeBtn.closest(".quote-flip-card")?.classList.remove("flipped");
+        return;
+      }
 
-      matchingCards.forEach(card => {
-        card.classList.toggle("flipped");
-      });
+      if (backLink) {
+        e.stopPropagation();
+        return;
+      }
+
+      const front = e.target.closest(".quote-card-front");
+
+      if (front) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        front.closest(".quote-flip-card")?.classList.add("flipped");
+      }
     });
 
     animateQuoteScroll();
@@ -262,7 +277,10 @@ function initMobileMenu() {
   // Mobile Dropdown Menu
   // ================================
   document.querySelectorAll(".mobile-nav-toggle").forEach((toggle) => {
-    toggle.addEventListener("click", () => {
+    toggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+
       const dropdown = toggle.closest(".mobile-nav-dropdown");
 
       document.querySelectorAll(".mobile-nav-dropdown.active").forEach((item) => {
@@ -317,17 +335,17 @@ function initMobileMenu() {
 
   if (
     currentPage.includes("product") ||
-    currentPage === "coverall.html" ||
-    currentPage === "boot.html" ||
-    currentPage === "helmet.html" ||
-    currentPage === "glove.html" ||
-    currentPage === "multi-gas-detectors.html" ||
-    currentPage === "automation.html" ||
-    currentPage === "transmission.html" ||
-    currentPage === "engine-driven.html" ||
-    currentPage === "tig-welding.html" ||
-    currentPage === "multiprocess.html" ||
-    currentPage === "stick-smaw.html"
+    currentPage.startsWith("coverall") ||
+    currentPage.startsWith("boot") ||
+    currentPage.startsWith("helmet") ||
+    currentPage.startsWith("glove") ||
+    currentPage.startsWith("multi-gas") ||
+    currentPage.startsWith("automation") ||
+    currentPage.startsWith("transmission") ||
+    currentPage.startsWith("engine-driven") ||
+    currentPage.startsWith("tig") ||
+    currentPage.startsWith("multiprocess") ||
+    currentPage.startsWith("stick")
   ) {
     document.querySelectorAll(".nav-product-dropdown")[1]
       ?.querySelector(".dropdown-toggle")
@@ -468,4 +486,56 @@ function initQuoteModal() {
   quoteModal.addEventListener("click", (e) => {
     if (e.target === quoteModal) closeQuoteModal();
   });
+}
+
+// ================================
+// SERVICES MOBILE SWIPE INDICATOR
+// ================================
+function initServicesSwipeIndicator() {
+  const grid = document.querySelector(".services-grid");
+  const indicator = document.querySelector("#servicesSwipeIndicator");
+  const swipeLeft = document.querySelector("#swipeLeft");
+
+  if (!grid || !indicator) return;
+
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  function updateSwipeState() {
+    const maxScroll = grid.scrollWidth - grid.clientWidth;
+    const canLeft = grid.scrollLeft > 8;
+    const canRight = grid.scrollLeft < maxScroll - 8;
+
+    indicator.classList.toggle("can-left", canLeft);
+    indicator.classList.toggle("can-right", canRight);
+    swipeLeft.classList.add("is-ready");
+  }
+
+  indicator.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    startScrollLeft = grid.scrollLeft;
+    indicator.setPointerCapture(e.pointerId);
+  });
+
+  indicator.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+
+    const moveX = e.clientX - startX;
+    grid.scrollLeft = startScrollLeft - moveX;
+  });
+
+  indicator.addEventListener("pointerup", () => {
+    isDragging = false;
+  });
+
+  indicator.addEventListener("pointercancel", () => {
+    isDragging = false;
+  });
+
+  grid.addEventListener("scroll", updateSwipeState);
+  window.addEventListener("resize", updateSwipeState);
+
+  updateSwipeState();
 }

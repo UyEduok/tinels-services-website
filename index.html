@@ -6,9 +6,24 @@
   <meta name="description" content="Tinels Services Limited provides safety solutions, PPE, gas detection systems, procurement and engineering support services for Nigeria's energy, oil and gas, and industrial sectors.">
   <meta name="keywords" content="Tinels Services Limited, safety solutions Nigeria, PPE supplier Nigeria, gas detection systems, engineering support services, procurement services, oil and gas safety equipment">
   <meta name="author" content="Tinels Services Limited">
-  <title>Tinels Services Limited | Safety Solutions, PPE & Engineering Support</title>
+  <title>Tinels Services Limited</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+
+  <!-- Standard Favicons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+
+  <!-- ICO -->
+  <link rel="icon" href="images/favicon.ico">
+
+  <!-- Android / PWA -->
+  <link rel="manifest" href="images/site.webmanifest">
+
+  <!-- Theme -->
+  <meta name="theme-color" content="#052d1f">
 </head>
 <body>
 <div id="header"></div>
@@ -147,6 +162,7 @@
             <img
               src="images/service-ppe.png"
               alt="Personal protective equipment and industrial safety supplies"
+              loading="lazy"
             >
 
             <div class="service-card-overlay"></div>
@@ -183,6 +199,7 @@
             <img
               src="images/service-bg-detectors.png"
               alt="Industrial fire and gas detection system"
+              loading="lazy"
             >
 
             <div class="service-card-overlay"></div>
@@ -219,6 +236,7 @@
             <img
               src="images/safety-bg-service.png"
               alt="Industrial safety facility identification and hazard signage"
+              loading="lazy"
             >
 
             <div class="service-card-overlay"></div>
@@ -255,6 +273,7 @@
             <img
               src="images/welding-equipment.png"
               alt="Industrial welding equipment and fabrication machines"
+              loading="lazy"
             >
 
             <div class="service-card-overlay"></div>
@@ -288,14 +307,14 @@
         </div>
 
         <!-- MOBILE SWIPE INDICATOR -->
-        <div class="services-swipe-indicator">
-
-          <span class="swipe-line"></span>
+        <div class="services-swipe-indicator" id="servicesSwipeIndicator">
+          <span class="swipe-line swipe-line-left" id="swipeLeft"></span>
 
           <span class="swipe-text">
             Swipe to explore
           </span>
 
+          <span class="swipe-line swipe-line-right"></span>
         </div>
 
       </div>
@@ -315,12 +334,18 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/QRAE 3 Wireless 4-Gas Monitor.jpg" alt="QRAE 3 Wireless 4-Gas Monitor">
+                <img src="images/QRAE 3 Wireless 4-Gas Monitor.jpg" 
+                  alt="QRAE 3 Wireless 4-Gas Monitor" loading="lazy"
+                >
                 <span class="quote-time">Multi Gas Detectors</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">QRAE 3 Wireless 4-Gas Monitor</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/QRAE 3 Wireless 4-Gas Monitor.jpg" alt="QRAE 3 Wireless 4-Gas Monitor">
+                <button type="button" class="quote-card-close" aria-label="Close product card">>×</button>
+                <img src="images/QRAE 3 Wireless 4-Gas Monitor.jpg" 
+                  alt="QRAE 3 Wireless 4-Gas Monitor" loading="lazy"
+                >
                 <h3>QRAE 3 Wireless 4-Gas Monitor</h3>
                 <p>A rugged wireless gas monitor for up to four gases, including oxygen, combustibles and toxic gases such as H2S, CO, SO2 and HCN. It supports real-time readings, alarm status and safer response in hazardous environments.</p>
                 <div class="quote-card-links">
@@ -334,12 +359,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/Honeywell BW™ Flex.jpg" alt="Honeywell BW Flex">
+                <img src="images/Honeywell BW™ Flex.jpg" 
+                  alt="Honeywell BW Flex" loading="lazy"
+                >
                 <span class="quote-time">Multi Gas Detectors</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">Honeywell BW™ Flex</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/Honeywell BW™ Flex.jpg" alt="Honeywell BW Flex">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/Honeywell BW™ Flex.jpg" alt="Honeywell BW Flex" loading="lazy">
                 <h3>Honeywell BW™ Flex</h3>
                 <p>A portable multi-gas monitor with flexible sensor options for detecting up to four gas hazards at once. It offers clear real-time readings, intelligent sensor alerts, Bluetooth support and simple device management.</p>
                 <div class="quote-card-links">
@@ -353,12 +382,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/Honeywell BW™ Max XT II Multi Gas Detector.jpg" alt="Honeywell BW Max XT II Multi Gas Detector">
+                <img src="images/Honeywell BW™ Max XT II Multi Gas Detector.jpg" 
+                  alt="Honeywell BW Max XT II Multi Gas Detector" loading="lazy"> 
                 <span class="quote-time">Multi Gas Detectors</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">Honeywell BW™ Max XT II</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/Honeywell BW™ Max XT II Multi Gas Detector.jpg" alt="Honeywell BW Max XT II Multi Gas Detector">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/Honeywell BW™ Max XT II Multi Gas Detector.jpg" 
+                  alt="Honeywell BW Max XT II Multi Gas Detector" loading="lazy">
                 <h3>Honeywell BW™ Max XT II Multi Gas Detector</h3>
                 <p>A smart and economical multi-gas detector with one-button operation and a motorised pump for remote sampling. It monitors H2S, CO, O2 and combustibles, making it suitable for confined space safety.</p>
                 <div class="quote-card-links">
@@ -372,12 +405,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/ControlEdge™ HC900.jpg" alt="ControlEdge HC900">
+                <img src="images/ControlEdge™ HC900.jpg" alt="ControlEdge HC900" loading="lazy">
                 <span class="quote-time">Automation</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">ControlEdge™ HC900</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/ControlEdge™ HC900.jpg" alt="ControlEdge HC900">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/ControlEdge™ HC900.jpg" alt="ControlEdge HC900" loading="lazy">
                 <h3>ControlEdge™ HC900</h3>
                 <p>A modular process automation controller for boilers, furnaces, kilns, dryers, pharma, chemical and other process applications. It supports scalable control, touchscreen operation and improved process supervision.</p>
                 <div class="quote-card-links">
@@ -391,12 +426,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/Q.Sonic®-max Ultrasonic Gas Meter.webp" alt="Q.Sonic-max Ultrasonic Gas Meter">
+                <img src="images/Q.Sonic®-max Ultrasonic Gas Meter.webp" 
+                  alt="Q.Sonic-max Ultrasonic Gas Meter" loading="lazy">
                 <span class="quote-time">Transmission</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">Q.Sonic®-max Ultrasonic Gas Meter</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/Q.Sonic®-max Ultrasonic Gas Meter.webp" alt="Q.Sonic-max Ultrasonic Gas Meter">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/Q.Sonic®-max Ultrasonic Gas Meter.webp" 
+                  alt="Q.Sonic-max Ultrasonic Gas Meter" loading="lazy">
                 <h3>Q.Sonic®-max Ultrasonic Gas Meter</h3>
                 <p>A multipath ultrasonic gas flow meter designed for accurate gas measurement in large pipelines and custody transfer applications. It combines advanced path technology, diagnostics and cybersecurity features.</p>
                 <div class="quote-card-links">
@@ -410,12 +449,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/Big Blue® 400 Pro (Kubota).jpg" alt="Big Blue 400 Pro Kubota">
+                <img src="images/Big Blue® 400 Pro (Kubota).jpg" alt="Big Blue 400 Pro Kubota" loading="lazy">
                 <span class="quote-time">Engine Driven</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">Big Blue 400 Pro (Kubota)</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/Big Blue® 400 Pro (Kubota).jpg" alt="Big Blue 400 Pro Kubota">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/Big Blue® 400 Pro (Kubota).jpg" alt="Big Blue 400 Pro Kubota" loading="lazy">
                 <h3>Big Blue 400 Pro (Kubota)</h3>
                 <p>A professional engine-driven welding solution built for ease of use, reliability and fuel economy. It features a heavy-duty Kubota diesel engine, quiet operation, Dynamic DIG, digital meters and simple-to-set controls.</p>
                 <div class="quote-card-links">
@@ -429,12 +470,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/Dynasty® 300 208-600 V, TIGRunner.jpg" alt="Dynasty 300 208-600 V CPS">
+                <img src="images/Dynasty® 300 208-600 V, TIGRunner.jpg" alt="Dynasty 300 208-600 V CPS" loading="lazy">
                 <span class="quote-time">TIG Welding</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">Dynasty 300 208-600 V, CPS</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/Dynasty® 300 208-600 V, TIGRunner.jpg" alt="Dynasty 300 208-600 V CPS">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/Dynasty® 300 208-600 V, TIGRunner.jpg" alt="Dynasty 300 208-600 V CPS" loading="lazy">
                 <h3>Dynasty 300 208-600 V, CPS</h3>
                 <p>A powerful and portable AC/DC TIG and Stick power source with inverter efficiency and Auto-Line™ technology. It includes LCD setup guidance, program memory, Pro-Set controls, USB support and advanced arc control.</p>
                 <div class="quote-card-links">
@@ -448,12 +491,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/XMT® 400.jpg" alt="XMT 400">
+                <img src="images/XMT® 400.jpg" alt="XMT 400" loading="lazy">
                 <span class="quote-time">Multiprocess</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">XMT 400</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/XMT® 400.jpg" alt="XMT 400">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/XMT® 400.jpg" alt="XMT 400" loading="lazy"> 
                 <h3>XMT 400</h3>
                 <p>A 400-amp multiprocess power source with Auto-Line™ technology, ArcConnect communication and dedicated welding processes. It supports pulsed MIG, feeder control, reduced noise, improved reliability and easier setup.</p>
                 <div class="quote-card-links">
@@ -467,12 +512,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/CST™ 282, 208-575V, Tweco.jpg" alt="CST 282 208-575V Tweco">
+                <img src="images/CST™ 282, 208-575V, Tweco.jpg" alt="CST 282 208-575V Tweco" loading="lazy">
                 <span class="quote-time">Stick Welding</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">CST™ 282, 208-575V, Tweco</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/CST™ 282, 208-575V, Tweco.jpg" alt="CST 282 208-575V Tweco">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/CST™ 282, 208-575V, Tweco.jpg" alt="CST 282 208-575V Tweco" loading="lazy">
                 <h3>CST™ 282, 208-575V, Tweco</h3>
                 <p>A compact and portable Stick/TIG welding power source for pipe and plate welding. It delivers strong performance with Auto-Line™ technology, universal connectors, adaptive hot start, VRD safety and Lift-Arc support.</p>
                 <div class="quote-card-links">
@@ -516,12 +563,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/C814 - Iona Cotton Coverall (Orange).jpg" alt="C814 Iona Cotton Coverall Orange">
+                <img src="images/C814 - Iona Cotton Coverall (Orange).jpg" 
+                  alt="C814 Iona Cotton Coverall Orange" loading="lazy">
                 <span class="quote-time">Coveralls</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">C814 - Iona Cotton Coverall</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/C814 - Iona Cotton Coverall (Orange).jpg" alt="C814 Iona Cotton Coverall Orange">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/C814 - Iona Cotton Coverall (Orange).jpg" 
+                  alt="C814 Iona Cotton Coverall Orange" loading="lazy">
                 <h3>C814 - Iona Cotton Coverall (Orange)</h3>
                 <p>
                   Lightweight 100% cotton coverall with reflective tape, moisture wicking fabric, multiple utility pockets and action back design for improved comfort and movement. Available in sizes S - 6XL.
@@ -537,12 +588,14 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/F813 - Iona Coverall (Navy).jpg" alt="F813 Iona Coverall Navy">
+                <img src="images/F813 - Iona Coverall (Navy).jpg" alt="F813 Iona Coverall Navy" loading="lazy">
                 <span class="quote-time">Coveralls</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">F813 - Iona Coverall</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/F813 - Iona Coverall (Navy).jpg" alt="F813 Iona Coverall Navy">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/F813 - Iona Coverall (Navy).jpg" alt="F813 Iona Coverall Navy" loading="lazy">
                 <h3>F813 - Iona Coverall (Navy)</h3>
                 <p>
                   Durable polycotton safety coverall featuring kneepad pockets, reflective tape, hammer loop and multiple storage pockets for demanding industrial environments. Available in sizes S - XXXL.
@@ -558,12 +611,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/TX55 - Nantes Hi-Vis Contrast Work Coverall (Orange_Navy).jpg" alt="TX55 Nantes Hi-Vis Contrast Work Coverall">
+                <img src="images/TX55 - Nantes Hi-Vis Contrast Work Coverall (Orange_Navy).jpg" 
+                  alt="TX55 Nantes Hi-Vis Contrast Work Coverall" loading="lazy">
                 <span class="quote-time">Coveralls</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">TX55 - Nantes Hi-Vis Coverall</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/TX55 - Nantes Hi-Vis Contrast Work Coverall (Orange_Navy).jpg" alt="TX55 Nantes Hi-Vis Contrast Work Coverall">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/TX55 - Nantes Hi-Vis Contrast Work Coverall (Orange_Navy).jpg" 
+                  alt="TX55 Nantes Hi-Vis Contrast Work Coverall" loading="lazy">
                 <h3>TX55 - Nantes Hi-Vis Contrast Work Coverall</h3>
                 <p>
                   High-visibility work coverall with stain resistant finish, reflective tape, knee pad pockets and multiple utility compartments for certified roadside and industrial protection. Sizes S - XXXL.
@@ -579,12 +636,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FR516 - PW3 Modaflame Rain+ Hi-Vis Multi-Norm FR Winter Coverall (Orange_Black).jpg" alt="FR516 PW3 Modaflame Rain Winter Coverall">
+                <img src="images/FR516 - PW3 Modaflame Rain+ Hi-Vis Multi-Norm FR Winter Coverall (Orange_Black).jpg" 
+                  alt="FR516 PW3 Modaflame Rain Winter Coverall" loading="lazy">
                 <span class="quote-time">Coveralls</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FR516 - PW3 Modaflame Rain+</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/FR516 - PW3 Modaflame Rain+ Hi-Vis Multi-Norm FR Winter Coverall (Orange_Black).jpg" alt="FR516 PW3 Modaflame Rain Winter Coverall">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FR516 - PW3 Modaflame Rain+ Hi-Vis Multi-Norm FR Winter Coverall (Orange_Black).jpg" 
+                  alt="FR516 PW3 Modaflame Rain Winter Coverall" loading="lazy">
                 <h3>FR516 - PW3 Modaflame Rain+ Winter Coverall</h3>
                 <p>
                   Flame-resistant winter coverall offering rain, heat and chemical protection with high ARC rating, detachable hood and insulated lining for harsh environments. Sizes S - XXXL.
@@ -600,12 +661,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/S816 - Orkney Insulated Coverall (Navy).jpg" alt="S816 Orkney Insulated Coverall Navy">
+                <img src="images/S816 - Orkney Insulated Coverall (Navy).jpg" 
+                  alt="S816 Orkney Insulated Coverall Navy" loading="lazy">
                 <span class="quote-time">Coveralls</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">S816 - Orkney Insulated Coverall</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/S816 - Orkney Insulated Coverall (Navy).jpg" alt="S816 Orkney Insulated Coverall Navy">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/S816 - Orkney Insulated Coverall (Navy).jpg" 
+                  alt="S816 Orkney Insulated Coverall Navy" loading="lazy">
                 <h3>S816 - Orkney Insulated Coverall (Navy)</h3>
                 <p>
                   Rugged insulated coverall combining durable Kingsmill fabric with polyester wadding liner for protection in extremely cold conditions. Features padded warmth, multiple utility pockets and certified cold protection up to -40°C. Sizes S - XXXL.
@@ -623,12 +688,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FW24 - Steel Action Leather Mid Boot S3 SRC (Black).jpg" alt="FW24 Steel Action Leather Mid Boot">
+                <img src="images/FW24 - Steel Action Leather Mid Boot S3 SRC (Black).jpg" 
+                  alt="FW24 Steel Action Leather Mid Boot" loading="lazy">
                 <span class="quote-time">Boots</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FW24 - Steel Action Leather Mid Boot</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/FW24 - Steel Action Leather Mid Boot S3 SRC (Black).jpg" alt="FW24 Steel Action Leather Mid Boot">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FW24 - Steel Action Leather Mid Boot S3 SRC (Black).jpg" 
+                  alt="FW24 Steel Action Leather Mid Boot" loading="lazy">
                 <h3>FW24 - Steel Action Leather Mid Boot</h3>
                 <p>
                   Water-resistant S3 safety boot with steel toecap, steel midsole and slip resistant outsole designed for industrial protection and comfort. Available in sizes 39 - 48.
@@ -644,12 +713,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FT72 - Steel Suede Ankle Boot S3L CI FO SR (Black_Grey).jpg" alt="FT72 Steel Suede Ankle Boot">
+                <img src="images/FT72 - Steel Suede Ankle Boot S3L CI FO SR (Black_Grey).jpg" 
+                  alt="FT72 Steel Suede Ankle Boot" loading="lazy">
                 <span class="quote-time">Boots</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FT72 - Steel Suede Ankle Boot</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/FT72 - Steel Suede Ankle Boot S3L CI FO SR (Black_Grey).jpg" alt="FT72 Steel Suede Ankle Boot">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FT72 - Steel Suede Ankle Boot S3L CI FO SR (Black_Grey).jpg" 
+                  alt="FT72 Steel Suede Ankle Boot" loading="lazy">
                 <h3>FT72 - Steel Suede Ankle Boot</h3>
                 <p>
                   Premium suede leather ankle boot with cushioned footbed, steel toecap and slip resistant outsole for comfortable all-day wear. Sizes 39 - 48.
@@ -665,12 +738,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FW22 - Steel Leather Metatarsal Boot S3 SR FO M HRO (Black).jpg" alt="FW22 Steel Leather Metatarsal Boot">
+                <img src="images/FW22 - Steel Leather Metatarsal Boot S3 SR FO M HRO (Black).jpg" 
+                  alt="FW22 Steel Leather Metatarsal Boot" loading="lazy">
                 <span class="quote-time">Boots</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FW22 - Steel Leather Metatarsal Boot</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/FW22 - Steel Leather Metatarsal Boot S3 SR FO M HRO (Black).jpg" alt="FW22 Steel Leather Metatarsal Boot">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FW22 - Steel Leather Metatarsal Boot S3 SR FO M HRO (Black).jpg" 
+                  alt="FW22 Steel Leather Metatarsal Boot" loading="lazy">
                 <h3>FW22 - Steel Leather Metatarsal Boot</h3>
                 <p>
                   Heavy-duty leather safety boot with steel metatarsal protection, heat resistant outsole and flame resistant stitching for high-risk environments. Sizes 38 - 48.
@@ -686,13 +763,17 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FC60 - Composite Nubuck Leather Ankle Boot S3S HRO FO SR (Black).jpg" alt="FC60 Composite Nubuck Leather Ankle Boot">
+                <img src="images/FC60 - Composite Nubuck Leather Ankle Boot S3S HRO FO SR (Black).jpg" 
+                  alt="FC60 Composite Nubuck Leather Ankle Boot" loading="lazy">
                 <span class="quote-time">Boots</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FC60 - Composite Nubuck Ankle Boot</h3>
               </div>
 
               <div class="quote-card-back">
-                <img src="images/FC60 - Composite Nubuck Leather Ankle Boot S3S HRO FO SR (Black).jpg" alt="FC60 Composite Nubuck Leather Ankle Boot">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FC60 - Composite Nubuck Leather Ankle Boot S3S HRO FO SR (Black).jpg" 
+                  alt="FC60 Composite Nubuck Leather Ankle Boot" loading="lazy">
 
                 <h3>FC60 - Composite Nubuck Leather Ankle Boot</h3>
 
@@ -711,12 +792,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/FC16 - Composite Leather Rigger Boot S3S HRO FO SR (Brown).jpg" alt="FC16 Composite Leather Rigger Boot">
+                <img src="images/FC16 - Composite Leather Rigger Boot S3S HRO FO SR (Brown).jpg" 
+                  alt="FC16 Composite Leather Rigger Boot" loading="lazy">
                 <span class="quote-time">Boots</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">FC16 - Composite Leather Rigger Boot</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/FC16 - Composite Leather Rigger Boot S3S HRO FO SR (Brown).jpg" alt="FC16 Composite Leather Rigger Boot">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/FC16 - Composite Leather Rigger Boot S3S HRO FO SR (Brown).jpg" 
+                  alt="FC16 Composite Leather Rigger Boot" loading="lazy">
                 <h3>FC16 - Composite Leather Rigger Boot</h3>
                 <p>
                   Durable non-metallic safety rigger boot with fiberglass toecap, heat resistant outsole and full grain leather construction designed for lightweight industrial protection. Sizes 37 - 48.
@@ -734,12 +819,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/PH55 - Endurance Helmet Slip Ratchet (Orange).jpg" alt="PH55 Endurance Helmet">
+                <img src="images/PH55 - Endurance Helmet Slip Ratchet (Orange).jpg" 
+                  alt="PH55 Endurance Helmet" loading="lazy">
                 <span class="quote-time">Safety Helmets</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">PH55 - Endurance Helmet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/PH55 - Endurance Helmet Slip Ratchet (Orange).jpg" alt="PH55 Endurance Helmet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/PH55 - Endurance Helmet Slip Ratchet (Orange).jpg" 
+                  alt="PH55 Endurance Helmet" loading="lazy">
                 <h3>PH55 - Endurance Helmet</h3>
                 <p>
                   Vented ABS safety helmet with 6-point suspension harness, slip ratchet adjustment and chin strap for improved comfort and secure fit. One size adjustable 52 - 63cm.
@@ -755,12 +844,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/PS80 - Integrated Visor Helmet (Orange).jpg" alt="PS80 Integrated Visor Helmet">
+                <img src="images/PS80 - Integrated Visor Helmet (Orange).jpg" 
+                  alt="PS80 Integrated Visor Helmet" loading="lazy">
                 <span class="quote-time">Safety Helmets</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">PS80 - Integrated Visor Helmet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/PS80 - Integrated Visor Helmet (Orange).jpg" alt="PS80 Integrated Visor Helmet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/PS80 - Integrated Visor Helmet (Orange).jpg" 
+                  alt="PS80 Integrated Visor Helmet" loading="lazy">
                 <h3>PS80 - Integrated Visor Helmet</h3>
                 <p>
                   Innovative safety helmet with integrated retractable visor, EPS foam interior and ventilated shell for enhanced visibility, protection and wearer comfort.
@@ -776,12 +869,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/PS62 - Expertline Safety Helmet (Wheel Ratchet) (White).jpg" alt="PS62 Expertline Safety Helmet">
+                <img src="images/PS62 - Expertline Safety Helmet (Wheel Ratchet) (White).jpg" 
+                  alt="PS62 Expertline Safety Helmet" loading="lazy">
                 <span class="quote-time">Safety Helmets</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">PS62 - Expertline Safety Helmet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/PS62 - Expertline Safety Helmet (Wheel Ratchet) (White).jpg" alt="PS62 Expertline Safety Helmet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/PS62 - Expertline Safety Helmet (Wheel Ratchet) (White).jpg" 
+                  alt="PS62 Expertline Safety Helmet" loading="lazy">
                 <h3>PS62 - Expertline Safety Helmet</h3>
                 <p>
                   Lightweight industrial safety helmet with vented shell, 6-point suspension harness and wheel ratchet adjustment for improved comfort, airflow and head protection. One size adjustable.
@@ -797,12 +894,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/PS52 - Full Brim Future Helmet (White).jpg" alt="PS52 Full Brim Future Helmet">
+                <img src="images/PS52 - Full Brim Future Helmet (White).jpg" 
+                  alt="PS52 Full Brim Future Helmet" loading="lazy">
                 <span class="quote-time">Safety Helmets</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">PS52 - Full Brim Future Helmet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/PS52 - Full Brim Future Helmet (White).jpg" alt="PS52 Full Brim Future Helmet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/PS52 - Full Brim Future Helmet (White).jpg" 
+                  alt="PS52 Full Brim Future Helmet" loading="lazy">
                 <h3>PS52 - Full Brim Future Helmet</h3>
                 <p>
                   Lightweight full brim safety helmet providing extra protection against sun, rain and debris with adjustable ratchet fitting and comfortable suspension harness. One size adjustable 52 - 63cm.
@@ -818,12 +919,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/PS53 - Height Endurance Helmet (Black).jpg" alt="PS53 Height Endurance Helmet">
+                <img src="images/PS53 - Height Endurance Helmet (Black).jpg" 
+                  alt="PS53 Height Endurance Helmet" loading="lazy">
                 <span class="quote-time">Safety Helmets</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">PS53 - Height Endurance Helmet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/PS53 - Height Endurance Helmet (Black).jpg" alt="PS53 Height Endurance Helmet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/PS53 - Height Endurance Helmet (Black).jpg" 
+                  alt="PS53 Height Endurance Helmet" loading="lazy">
                 <h3>PS53 - Height Endurance Helmet</h3>
                 <p>
                   Compact safety helmet specially designed for working at heights, featuring electrical insulation, 6-point comfort harness, wheel ratchet adjustment and unrestricted upward vision. One size adjustable 52 - 63cm.
@@ -841,12 +946,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/A540 - MIG Welders 320 Grain Leather Reinforced Gauntlet(Brown_White).jpg" alt="A540 MIG Welders Leather Reinforced Gauntlet">
+                <img src="images/A540 - MIG Welders 320 Grain Leather Reinforced Gauntlet(Brown_White).jpg" 
+                  alt="A540 MIG Welders Leather Reinforced Gauntlet" loading="lazy">
                 <span class="quote-time">Gloves</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">A540 - MIG Welders Gauntlet</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/A540 - MIG Welders 320 Grain Leather Reinforced Gauntlet(Brown_White).jpg" alt="A540 MIG Welders Leather Reinforced Gauntlet">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/A540 - MIG Welders 320 Grain Leather Reinforced Gauntlet(Brown_White).jpg" 
+                  alt="A540 MIG Welders Leather Reinforced Gauntlet" loading="lazy">
                 <h3>A540 - MIG Welders Reinforced Gauntlet</h3>
                 <p>
                   Premium welding gauntlet with reinforced leather, fleece lining and aramid stitching designed for superior burn resistance and durability. Sizes L - XXL.
@@ -862,12 +971,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/AP51 - Cut F15 Nitrile Aqua Glove (Grey_Black).jpg" alt="AP51 Cut F15 Nitrile Aqua Glove">
+                <img src="images/AP51 - Cut F15 Nitrile Aqua Glove (Grey_Black).jpg" 
+                  alt="AP51 Cut F15 Nitrile Aqua Glove" loading="lazy">
                 <span class="quote-time">Gloves</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">AP51 - Cut F15 Nitrile Aqua Glove</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/AP51 - Cut F15 Nitrile Aqua Glove (Grey_Black).jpg" alt="AP51 Cut F15 Nitrile Aqua Glove">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/AP51 - Cut F15 Nitrile Aqua Glove (Grey_Black).jpg" 
+                  alt="AP51 Cut F15 Nitrile Aqua Glove" loading="lazy">
                 <h3>AP51 - Cut F15 Nitrile Aqua Glove</h3>
                 <p>
                   High-performance cut resistant glove with double nitrile coating, touchscreen compatibility and heat resistance up to 100°C. Available in sizes S - XXXL.
@@ -883,12 +996,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/A770 - PW3 Mechanic 80 Reflective Utility Glove (Black_Yellow).jpg" alt="A770 PW3 Mechanic Reflective Utility Glove">
+                <img src="images/A770 - PW3 Mechanic 80 Reflective Utility Glove (Black_Yellow).jpg" 
+                  alt="A770 PW3 Mechanic Reflective Utility Glove" loading="lazy">
                 <span class="quote-time">Gloves</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">A770 - PW3 Mechanic Utility Glove</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/A770 - PW3 Mechanic 80 Reflective Utility Glove (Black_Yellow).jpg" alt="A770 PW3 Mechanic Reflective Utility Glove">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/A770 - PW3 Mechanic 80 Reflective Utility Glove (Black_Yellow).jpg" 
+                  alt="A770 PW3 Mechanic Reflective Utility Glove" loading="lazy">
                 <h3>A770 - PW3 Mechanic Reflective Utility Glove</h3>
                 <p>
                   Lightweight multi-purpose utility glove with reinforced protection, reflective visibility details and touchscreen compatibility for comfortable all-day industrial use. Available in sizes S - XXL.
@@ -904,12 +1021,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/A371 - GP Grip 15 Nitrile Micro Foam Dotted Glove (Black).jpg" alt="A371 GP Grip 15 Nitrile Micro Foam Dotted Glove">
+                <img src="images/A371 - GP Grip 15 Nitrile Micro Foam Dotted Glove (Black).jpg" 
+                  alt="A371 GP Grip 15 Nitrile Micro Foam Dotted Glove" loading="lazy">
                 <span class="quote-time">Gloves</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">A371 - GP Grip 15 Nitrile Glove</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/A371 - GP Grip 15 Nitrile Micro Foam Dotted Glove (Black).jpg" alt="A371 GP Grip 15 Nitrile Micro Foam Dotted Glove">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/A371 - GP Grip 15 Nitrile Micro Foam Dotted Glove (Black).jpg" 
+                  alt="A371 GP Grip 15 Nitrile Micro Foam Dotted Glove" loading="lazy">
                 <h3>A371 - GP Grip 15 Nitrile Micro Foam Glove</h3>
                 <p>
                   Precision handling glove with breathable nitrile micro foam coating, excellent grip and touchscreen compatibility for dry, wet and oily working conditions. Available in sizes XXS - XXXL.
@@ -925,12 +1046,16 @@
           <div class="quote-flip-card">
             <div class="quote-flip-inner">
               <div class="quote-card-front">
-                <img src="images/AB810 - Chem 320 Nitrile Essential Multipack (PK12) (Green).jpg" alt="AB810 Chem 320 Nitrile Essential Multipack">
+                <img src="images/AB810 - Chem 320 Nitrile Essential Multipack (PK12) (Green).jpg" 
+                  alt="AB810 Chem 320 Nitrile Essential Multipack" loading="lazy">
                 <span class="quote-time">Gloves</span>
+                <span class="tap-view-badge">Tap to view</span>
                 <h3 class="quote-title">AB810 - Chem 320 Nitrile Essential</h3>
               </div>
               <div class="quote-card-back">
-                <img src="images/AB810 - Chem 320 Nitrile Essential Multipack (PK12).jpg" alt="AB810 Chem 320 Nitrile Essential Multipack">
+                <button type="button" class="quote-card-close" aria-label="Close product card">×</button>
+                <img src="images/AB810 - Chem 320 Nitrile Essential Multipack (PK12) (Green).jpg" 
+                  alt="AB810 Chem 320 Nitrile Essential Multipack" loading="lazy">
                 <h3>AB810 - Chem 320 Nitrile Essential Multipack</h3>
                 <p>
                   Chemical-resistant nitrile gauntlet with textured grip and flock lining for improved comfort in chemical, oil and food industry environments. Available in sizes S - XXL.
@@ -973,19 +1098,19 @@
       <div class="client-logo-grid">
 
         <div class="client-logo-card">
-          <img src="images/client-total.png" alt="Honeywell Logo">
+          <img src="images/client-total.png" alt="Honeywell Logo" loading="lazy">
         </div>
 
         <div class="client-logo-card">
-          <img src="images/client-welltec.png" alt="Miller Logo" >
+          <img src="images/client-welltec.png" alt="Miller Logo"  loading="lazy">
         </div>
 
         <div class="client-logo-card">
-          <img src="images/client-sj.png" alt="Portwest Logo" class="round">
+          <img src="images/client-sj.png" alt="Portwest Logo" class="round" loading="lazy">
         </div>
 
         <div class="client-logo-card">
-          <img src="images/client-aks.png" alt="Client Logo" class="round">
+          <img src="images/client-aks.png" alt="Client Logo" class="round" loading="lazy">
         </div>
 
       </div>
