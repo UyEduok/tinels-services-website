@@ -16,6 +16,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   await loadComponent("footer", "components/footer.html");
   await loadComponent("quote-modal-container", "components/quote.html");
 
+  setFooterYear();
   initMobileMenu();
   initQuoteModal();
   initServicesSwipeIndicator();
@@ -49,37 +50,6 @@ window.addEventListener("scroll", () => {
 
 
 // ================================
-// Hero Product Dropdown Toggle
-// Opens and closes dropdown on mobile
-// ================================
-document.querySelectorAll(".hero-product-dropdown .btn-hero").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    if (window.innerWidth <= 900) {
-      e.preventDefault();
-      e.stopPropagation();
-
-      const dropdown = btn.closest(".hero-product-dropdown");
-      dropdown.classList.toggle("active");
-    }
-  });
-});
-
-
-// ================================
-// Close Hero Product Dropdown
-// Closes dropdown when clicking outside
-// ================================
-document.addEventListener("click", (e) => {
-  if (window.innerWidth <= 900) {
-    document.querySelectorAll(".hero-product-dropdown.active").forEach((dropdown) => {
-      if (!dropdown.contains(e.target)) {
-        dropdown.classList.remove("active");
-      }
-    });
-  }
-});
-
-// ================================
 // SMOOTH SCROLL
 // ================================
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -94,35 +64,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         }
     });
 });
-
-// ================================
-// ACTIVE NAV LINK ON SCROLL
-// ================================
-const sections = document.querySelectorAll('section');
-const navItems = document.querySelectorAll('.nav-menu a');
-
-if (sections.length && navItems.length) {
-    window.addEventListener('scroll', () => {
-        let current = '';
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-
-            if (window.scrollY >= sectionTop) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navItems.forEach(link => {
-            link.classList.remove('active');
-
-            if (current && link.getAttribute('href').includes(current)) {
-                link.classList.add('active');
-            }
-        });
-    });
-}
-
 
 // ================================
 // QUOTE / PRODUCT FLIP CARDS
@@ -356,14 +297,21 @@ function initMobileMenu() {
 // ================================
 // date for right reserve of the footer
 // ================================
-document.getElementById("footer-year").textContent = new Date().getFullYear();
+function setFooterYear() {
+  const footerYear = document.getElementById("footer-year");
+  if (!footerYear) return;
+
+  footerYear.textContent = new Date().getFullYear();
+}
 
 // ================================
 // EMAILJS INIT
 // ================================
-emailjs.init({
-  publicKey: "YOUR_EMAILJS_PUBLIC_KEY"
-});
+if (window.emailjs) {
+  window.emailjs.init({
+    publicKey: "YOUR_EMAILJS_PUBLIC_KEY"
+  });
+}
 
 
 // ================================
@@ -507,7 +455,7 @@ function initServicesSwipeIndicator() {
 
     indicator.classList.toggle("can-left", canLeft);
     indicator.classList.toggle("can-right", canRight);
-    swipeLeft.classList.add("is-ready");
+    swipeLeft?.classList.add("is-ready");
   }
 
   indicator.addEventListener("pointerdown", (e) => {
