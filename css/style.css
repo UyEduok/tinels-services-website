@@ -614,7 +614,7 @@ p {
 }
 
 .mega-menu-grid a {
-  flex: 1 1 240px;
+  flex: 0 0 calc((100% - 30px) / 4);
 }
 
 .mega-menu-grid a {
@@ -1758,9 +1758,10 @@ body.mobile-menu-open {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+
 
 .service-card {
   position: relative;
@@ -1827,6 +1828,16 @@ body.mobile-menu-open {
   justify-content: flex-end;
 
   padding: 34px 30px;
+}
+
+.service-content-details {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 45, 31, 0.15) 0%,
+    rgba(5, 45, 31, 0.65) 100%
+  );
+  padding: 1rem;
+  border-radius: 12px;
 }
 
 .service-tag {
@@ -1991,13 +2002,6 @@ body.mobile-menu-open {
     cursor: grabbing;
   }
 
-  .swipe-line-left {
-    visibility: hidden;
-  }
-
-  .swipe-line-left.is-ready {
-    visibility: visible;
-  }
 
   .swipe-line {
     position: relative;
@@ -2013,28 +2017,6 @@ body.mobile-menu-open {
       );
   }
 
-  .swipe-line::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-
-    width: 10px;
-    height: 10px;
-
-    border-top: 3px solid var(--tinels-aqua-300);
-    border-right: 3px solid var(--tinels-aqua-300);
-  }
-
-  .swipe-line-right::after {
-    right: -1px;
-    transform: translateY(-50%) rotate(45deg);
-  }
-
-  .swipe-line-left::after {
-    left: -1px;
-    transform: translateY(-50%) rotate(225deg);
-  }
-
   .swipe-text {
     color: rgba(255,255,255,0.68);
     font-size: clamp(0.72rem, 2vw, 0.84rem);
@@ -2043,21 +2025,6 @@ body.mobile-menu-open {
     white-space: nowrap;
   }
 
-  /* default start: can only swipe right */
-  .services-swipe-indicator.can-right .swipe-line-left {
-    display: none;
-  }
-
-  /* middle: can swipe both sides */
-  .services-swipe-indicator.can-left.can-right .swipe-line-left,
-  .services-swipe-indicator.can-left.can-right .swipe-line-right {
-    display: inline-block;
-  }
-
-  /* end: can only swipe left */
-  .services-swipe-indicator.can-left:not(.can-right) .swipe-line-right {
-    display: none;
-  }
 }
 
 
@@ -3086,9 +3053,26 @@ body.mobile-menu-open {
 .ppe-services-hero {
   background: url("../images/bg/bg-for-ppe.webp") right center/cover no-repeat;
 }
-
+.ppe-services-coveralls-hero {
+  background: url("../images/bg/bg-coverall.webp") right center/cover no-repeat;
+}
+.ppe-services-boots-hero {
+  background: url("../images/bg/bg-boots.webp") right center/cover no-repeat;
+}
+.ppe-services-gloves-hero {
+  background: url("../images/bg/bg-gloves.webp") right center/cover no-repeat;
+}
+.ppe-services-glasses-hero {
+  background: url("../images/bg/bg-glasses.webp") right bottom/cover no-repeat;
+}
+.ppe-services-helmets-hero {
+  background: url("../images/bg/bg-helmet.webp") right center/cover no-repeat;
+}
 .detector-hero {
   background: url("../images/bg/bg-for-detectors.webp") right center/cover no-repeat;
+}
+.general-supplies-hero{
+  background: url("../images/bg/bg-supplies-hero.webp") right center/cover no-repeat;
 }
 
 .safety-identification-hero {
@@ -3213,9 +3197,22 @@ body.mobile-menu-open {
   max-width: 820px;
 }
 
+
 @media (max-width: 900px) {
   .service-product-card {
     grid-template-columns: 1fr;
+  }
+  .ppe-services-coveralls-hero {
+  background: url("../images/bg/bg-coverall.webp") right bottom/cover no-repeat;
+  }
+  .ppe-services-boots-hero {
+    background: url("../images/bg/bg-boots.webp") right bottom/cover no-repeat;
+  }
+  .ppe-services-gloves-hero {
+    background: url("../images/bg/bg-gloves.webp") right bottom/cover no-repeat;
+  }
+  .ppe-services-helmets-hero {
+    background: url("../images/bg/bg-helmet.webp") right bottom/cover no-repeat;
   }
 }
 
@@ -3307,8 +3304,6 @@ body.mobile-menu-open {
   min-height: 430px;
   border-radius: 24px;
   overflow: hidden;
-  background:
-    linear-gradient(135deg, rgba(232, 247, 246, 0.9), rgba(255, 255, 255, 0.96));
   display: flex;
   align-items: center;
   justify-content: center;
