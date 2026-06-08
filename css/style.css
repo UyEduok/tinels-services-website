@@ -2046,6 +2046,10 @@ body.mobile-menu-open {
     url("../images/bg/bg-for-ppe-area.webp") center/cover no-repeat;
 }
 
+.quote-gallery-preview:not(.product-section-first) {
+  padding-bottom: 0;
+}
+
 .quote-card-back h3 {
   font-size: 1.4rem;
   color: var(--tinels-green-950);
@@ -2327,7 +2331,7 @@ body.mobile-menu-open {
 
 @media (max-width: 900px) {
   .quote-gallery-preview {
-    padding: 72px 0 80px;
+    padding: 72px 0 0;
   }
 
   .quote-scroll-track {
@@ -4055,8 +4059,6 @@ body.quote-modal-open {
     border-radius: 24px;
   }
 }
-
-
 
 
 

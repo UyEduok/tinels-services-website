@@ -19,11 +19,10 @@ window.addEventListener("DOMContentLoaded", async () => {
   setFooterYear();
   initMobileMenu();
   initQuoteModal();
-  initServicesSwipeIndicator();
   setupEmailForm({
     formId: "contactForm",
     statusId: "formStatus",
-    templateId: "YOUR_EMAILJS_CONTACT_TEMPLATE_ID",
+    templateId: "template_k7g8lq7",
     successMessage: "Message sent successfully. We will contact you soon.",
     submitText: "Send Message"
   });
@@ -31,7 +30,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   setupEmailForm({
     formId: "quoteForm",
     statusId: "quoteFormStatus",
-    templateId: "YOUR_EMAILJS_QUOTE_TEMPLATE_ID",
+    templateId: "template_k7g8lq7",
     successMessage: "Quote request sent successfully. We will contact you soon.",
     submitText: "Send Quote Request"
   });
@@ -309,7 +308,7 @@ function setFooterYear() {
 // ================================
 if (window.emailjs) {
   window.emailjs.init({
-    publicKey: "YOUR_EMAILJS_PUBLIC_KEY"
+    publicKey: "JPNXLynMQIIkH4IYx"
   });
 }
 
@@ -358,7 +357,7 @@ function setupEmailForm({
 
     try {
       await emailjs.send(
-        "YOUR_EMAILJS_SERVICE_ID",
+        "service_op1yffy",
         templateId,
         formData
       );
