@@ -405,7 +405,7 @@ function initQuoteModal() {
         quoteMessage.placeholder = "";
 
         quoteMessage.value =
-        `Hello Tinels Services Limited,
+        `Hello Tinel Services Limited,
 
         I would like to request a quote for ${productName}.
 
