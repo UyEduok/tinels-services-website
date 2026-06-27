@@ -11,14 +11,21 @@ async function loadComponent(id, file) {
   element.innerHTML = html;
 }
 
+// ================================
+// LOAD HEADER, FOOTER & QUOTE MODAL
+// ================================
 window.addEventListener("DOMContentLoaded", async () => {
-  await loadComponent("header", "components/header.html");
-  await loadComponent("footer", "components/footer.html");
-  await loadComponent("quote-modal-container", "components/quote.html");
+  await loadComponent("header", "/components/header.html");
+  await loadComponent("footer", "/components/footer.html");
+  await loadComponent("quote-modal-container", "/components/quote.html");
+  initializeRecaptcha();
 
-  setFooterYear();
+
+  setFooterHeaderYear();
   initMobileMenu();
   initQuoteModal();
+  initSmoothScroll();
+
   setupEmailForm({
     formId: "contactForm",
     statusId: "formStatus",
@@ -36,11 +43,49 @@ window.addEventListener("DOMContentLoaded", async () => {
   });
 });
 
+
+
+// ================================
+// INITIALIZE GOOGLE reCAPTCHA
+// ================================
+function initializeRecaptcha() {
+
+    const captcha = document.querySelector("#quoteModal .g-recaptcha");
+
+    if (!captcha) {
+        setTimeout(initializeRecaptcha, 100);
+        return;
+    }
+
+
+    if (!window.grecaptcha) {
+        setTimeout(initializeRecaptcha, 100);
+        return;
+    }
+
+    if (typeof grecaptcha.render !== "function") {
+        setTimeout(initializeRecaptcha, 100);
+        return;
+    }
+
+    if (captcha.dataset.rendered === "true") {
+        return;
+    }
+
+    grecaptcha.render(captcha, {
+        sitekey: "6LeAxBMtAAAAACSFwZOSK0HsLtMjGkE7oBFUkMNa"
+    });
+
+    captcha.dataset.rendered = "true";
+}
+
 // ================================
 // STICKY HEADER ON SCROLL
 // ================================
 window.addEventListener("scroll", () => {
   const header = document.querySelector(".site-header");
+
+  if (!header) return;
 
   if (window.innerWidth > 900) {
     header.classList.toggle("scrolled", window.scrollY > 40);
@@ -51,18 +96,21 @@ window.addEventListener("scroll", () => {
 // ================================
 // SMOOTH SCROLL
 // ================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const target = document.querySelector(this.getAttribute('href'));
+function initSmoothScroll() {
+  document.addEventListener("click", (e) => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
 
-        if (target) {
-            e.preventDefault();
-            target.scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
+    const target = document.querySelector(anchor.getAttribute("href"));
+    if (!target) return;
+
+    e.preventDefault();
+
+    target.scrollIntoView({
+      behavior: "smooth"
     });
-});
+  });
+}
 
 // ================================
 // QUOTE / PRODUCT FLIP CARDS
@@ -233,74 +281,85 @@ function initMobileMenu() {
     });
   });
 
-
   // ===========================================
-  // set underline gradient bar on active pages 
-  // ===========================================
-  const currentPage = window.location.pathname.split("/").pop();
+// set underline gradient bar on active pages
+// ===========================================
+const currentPage = window.location.pathname
+  .split("/")
+  .pop()
+  .replace(".html", "");
 
-  document.querySelectorAll(".main-nav a, .main-nav .dropdown-toggle").forEach((item) => {
-    item.classList.remove("active");
-    item.removeAttribute("aria-current");
-  });
+document.querySelectorAll(".main-nav a, .main-nav .dropdown-toggle").forEach((item) => {
+  item.classList.remove("active");
+  item.removeAttribute("aria-current");
+});
 
-  if (
-    currentPage === "" ||
-    currentPage === "index.html"
-  ) {
-    document.querySelector('.main-nav a[href="index.html"]')?.setAttribute("aria-current", "page");
-  }
+// Home
+if (currentPage === "") {
+  document
+    .querySelector('.main-nav a[href="/"]')
+    ?.setAttribute("aria-current", "page");
+}
 
-  if (currentPage === "about.html") {
-    document.querySelector('.main-nav a[href="about.html"]')
-      ?.setAttribute("aria-current", "page");
-  }
+// About
+if (currentPage === "about") {
+  document
+    .querySelector('.main-nav a[href="about.html"]')
+    ?.setAttribute("aria-current", "page");
+}
 
-  if (currentPage === "contact.html") {
-    document.querySelector('.main-nav a[href="contact.html"]')
-      ?.setAttribute("aria-current", "page");
-  }
+// Contact
+if (currentPage === "contact") {
+  document
+    .querySelector('.main-nav a[href="contact.html"]')
+    ?.setAttribute("aria-current", "page");
+}
 
-  if (
-    currentPage.includes("service") ||
-    currentPage === "ppe-service.html" ||
-    currentPage === "detection-service.html" ||
-    currentPage === "safety-identification-service.html" ||
-    currentPage === "welding-equipment.html"
-  ) {
-    document.querySelectorAll(".nav-product-dropdown")[0]
-      ?.querySelector(".dropdown-toggle")
-      ?.classList.add("active");
-  }
+// Services dropdown
+if (
+  currentPage.includes("service") ||
+  currentPage === "ppe-service" ||
+  currentPage === "detector-service" ||
+  currentPage === "safety-identification-service" ||
+  currentPage === "welding-equipment" ||
+  currentPage === "general-supplies"
+) {
+  document.querySelectorAll(".nav-product-dropdown")[0]
+    ?.querySelector(".dropdown-toggle")
+    ?.classList.add("active");
+}
 
-  if (
-    currentPage.includes("product") ||
-    currentPage.startsWith("coverall") ||
-    currentPage.startsWith("boot") ||
-    currentPage.startsWith("helmet") ||
-    currentPage.startsWith("glove") ||
-    currentPage.startsWith("multi-gas") ||
-    currentPage.startsWith("automation") ||
-    currentPage.startsWith("transmission") ||
-    currentPage.startsWith("engine-driven") ||
-    currentPage.startsWith("tig") ||
-    currentPage.startsWith("multiprocess") ||
-    currentPage.startsWith("stick")
-  ) {
-    document.querySelectorAll(".nav-product-dropdown")[1]
-      ?.querySelector(".dropdown-toggle")
-      ?.classList.add("active");
-  }
+// Products dropdown
+if (
+  currentPage.startsWith("coverall") ||
+  currentPage.startsWith("boot") ||
+  currentPage.startsWith("helmet") ||
+  currentPage.startsWith("glove") ||
+  currentPage.startsWith("safety-spectacles") ||
+  currentPage.startsWith("multi-gas") ||
+  currentPage.startsWith("engine-driven") ||
+  currentPage.startsWith("tig") ||
+  currentPage.startsWith("multiprocess") ||
+  currentPage.startsWith("stick")
+) {
+  document.querySelectorAll(".nav-product-dropdown")[1]
+    ?.querySelector(".dropdown-toggle")
+    ?.classList.add("active");
+}
+
 }
 
 // ================================
 // date for right reserve of the footer
 // ================================
-function setFooterYear() {
+function setFooterHeaderYear() {
+  const headerYear = document.getElementById("header-year")
   const footerYear = document.getElementById("footer-year");
   if (!footerYear) return;
+  if(!headerYear) return;
 
   footerYear.textContent = new Date().getFullYear();
+  headerYear.textContent = new Date().getFullYear();
 }
 
 // ================================
@@ -432,3 +491,4 @@ function initQuoteModal() {
     if (e.target === quoteModal) closeQuoteModal();
   });
 }
+

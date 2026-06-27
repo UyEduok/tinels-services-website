@@ -1050,7 +1050,7 @@ body.mobile-menu-open {
   text-transform: uppercase;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .site-header {
     position: fixed;
     top: 0;
@@ -1386,7 +1386,8 @@ body.mobile-menu-open {
 
   /* MOBILE HERO SPACING + ALIGNMENT */
   .home-hero {
-    min-height: 100vh;
+    min-height: calc(100vh - 95px);
+    min-height: calc(100dvh - 95px);
     padding-top: 95px;
     justify-content: center;
     background:
@@ -1405,8 +1406,9 @@ body.mobile-menu-open {
 
   .hero-copy {
     max-width: 100%;
-    text-align: center;
+    text-align: left;
     transform: translateY(-28px);
+    max-width: 540px;
   }
 
   .hero-copy .eyebrow {
@@ -1418,22 +1420,25 @@ body.mobile-menu-open {
   }
 
   .hero-copy h1 {
-    text-align: center;
+    text-align: left;
     margin-bottom: 18px;
   }
 
   .hero-copy .lead {
-    margin-inline: auto;
-    text-align: center;
+    margin-inline: 0;
+    text-align: left;
     max-width: 92%;
     line-height: 1.65;
+     max-width: 87%;
   }
 
   .hero-buttons {
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     margin-top: 30px;
     margin-bottom: 42px;
-    gap: 14px;
+    gap: 12px;
   }
 
   /* MOBILE HERO STATS */
@@ -1744,6 +1749,7 @@ body.mobile-menu-open {
 }
 
 .services-head h2 {
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
   color: #ffffff;
 }
 
